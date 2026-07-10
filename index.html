@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Viprasol — Sniper SMC Confluence Indicator + Trading Course</title>
+<meta name="description" content="Trade with the smart money. The Viprasol Sniper SMC Confluence indicator + full trading course. 10-factor confluence, Trend Rider entries, auto SL/TP with 1:2+ R:R. Free trial available." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   VIPRASOL — EDIT YOUR LINKS ONCE, HERE (in the <script> config at bottom)
+   Colors below match your indicator palette (#00C853 bull, #FF1744 bear).
+   ========================================================================= */
+:root{
+  --bg:#070a12;
+  --bg-2:#0b1020;
+  --panel:#0f1526;
+  --panel-2:#131b30;
+  --border:rgba(255,255,255,.08);
+  --border-hi:rgba(255,255,255,.16);
+  --text:#e7ecf5;
+  --muted:#9aa6bd;
+  --faint:#6b7690;
+  --bull:#00C853;
+  --bull-soft:#66BB6A;
+  --bear:#FF1744;
+  --gold:#FFD54F;
+  --teal:#40E0D0;
+  --blue:#2196F3;
+  --navy:#0F3460;
+  --glow:0 0 40px rgba(0,200,83,.25);
+  --radius:16px;
+  --maxw:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+section{position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--bull-soft);background:rgba(0,200,83,.08);
+  border:1px solid rgba(0,200,83,.25);border-radius:100px;padding:7px 14px;margin-bottom:20px;
+}
+.eyebrow.gold{color:var(--gold);background:rgba(255,213,79,.08);border-color:rgba(255,213,79,.28)}
+.grad-bull{background:linear-gradient(100deg,#00C853,#40E0D0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-gold{background:linear-gradient(100deg,#FFD54F,#FF8F00);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:700;font-size:15px;padding:14px 26px;border-radius:12px;
+  cursor:pointer;border:1px solid transparent;transition:.18s ease;white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(100deg,#00C853,#00a344);color:#04120a;box-shadow:var(--glow)}
+.btn-primary:hover{filter:brightness(1.08);box-shadow:0 0 55px rgba(0,200,83,.45)}
+.btn-gold{background:linear-gradient(100deg,#FFD54F,#FF8F00);color:#211500}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--border-hi);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:var(--border-hi)}
+.btn-wa{background:#25D366;color:#04120a}
+.btn-tg{background:#229ED9;color:#eaf6ff}
+.btn-lg{padding:17px 34px;font-size:16px}
+.btn-sm{padding:10px 16px;font-size:13.5px}
+
+/* ---------- Nav ---------- */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);background:rgba(7,10,18,.72);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk';font-weight:700;font-size:19px}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#00C853,#0F3460);box-shadow:var(--glow);
+  font-weight:800;color:#04120a;font-size:17px;
+}
+.logo .mark svg{width:20px;height:20px}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:var(--muted);font-size:14.5px;font-weight:500;transition:.15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.hamburger{display:none;background:none;border:1px solid var(--border-hi);border-radius:9px;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:20px;height:2px;background:var(--text);margin:4px 0;border-radius:2px}
+
+/* ---------- Hero ---------- */
+.hero{padding:80px 0 60px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(650px 400px at 78% 8%, rgba(0,200,83,.14), transparent 60%),
+    radial-gradient(600px 420px at 10% 30%, rgba(33,150,243,.10), transparent 60%),
+    radial-gradient(700px 500px at 60% 100%, rgba(255,23,68,.06), transparent 60%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800;margin-bottom:22px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:560px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero-badges{display:flex;gap:22px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;font-weight:500}
+.hero-badges span{display:flex;align-items:center;gap:7px}
+.hero-badges svg{width:16px;height:16px;color:var(--bull)}
+
+/* ---------- Mock chart card ---------- */
+.chart-card{
+  background:linear-gradient(180deg,#0e1424,#0a0f1c);
+  border:1px solid var(--border-hi);border-radius:20px;padding:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+  position:relative;
+}
+.chart-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.chart-pair{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600}
+.chart-pair .dot{width:9px;height:9px;border-radius:50%;background:var(--bull);box-shadow:0 0 10px var(--bull)}
+.chart-tag{font-size:11px;font-weight:700;color:var(--bull);background:rgba(0,200,83,.12);padding:4px 10px;border-radius:6px;border:1px solid rgba(0,200,83,.25)}
+.chart-svg{width:100%;height:auto;display:block;border-radius:12px}
+.mini-dash{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;
+}
+.mini-cell{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.mini-cell .k{font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.mini-cell .v{font-family:'Space Grotesk';font-weight:700;font-size:16px;margin-top:2px}
+.v.green{color:var(--bull)} .v.red{color:var(--bear)} .v.gold{color:var(--gold)}
+.float-chip{
+  position:absolute;background:var(--panel-2);border:1px solid var(--border-hi);
+  border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:7px;
+}
+.float-chip.long{top:-14px;right:22px;color:var(--bull)}
+.float-chip.tp{bottom:64px;left:-16px;color:var(--teal)}
+
+/* ---------- Trust strip ---------- */
+.trust{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-2)}
+.trust-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:34px 0}
+.stat{text-align:center}
+.stat .num{font-family:'Space Grotesk';font-weight:700;font-size:34px;background:linear-gradient(100deg,#e7ecf5,#9aa6bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .num.g{background:linear-gradient(100deg,#00C853,#40E0D0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+/* ---------- Section shell ---------- */
+.sec{padding:96px 0}
+.sec-head{max-width:680px;margin-bottom:52px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:16px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* ---------- Feature grid ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{
+  background:linear-gradient(180deg,var(--panel),var(--bg-2));
+  border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+  transition:.2s ease;position:relative;overflow:hidden;
+}
+.feat:hover{border-color:var(--border-hi);transform:translateY(-3px)}
+.feat .ic{
+  width:46px;height:46px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;
+  background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.22);
+}
+.feat .ic svg{width:23px;height:23px;color:var(--bull)}
+.feat.blue .ic{background:rgba(33,150,243,.1);border-color:rgba(33,150,243,.22)} .feat.blue .ic svg{color:var(--blue)}
+.feat.gold .ic{background:rgba(255,213,79,.1);border-color:rgba(255,213,79,.24)} .feat.gold .ic svg{color:var(--gold)}
+.feat.red .ic{background:rgba(255,23,68,.1);border-color:rgba(255,23,68,.22)} .feat.red .ic svg{color:var(--bear)}
+.feat.teal .ic{background:rgba(64,224,208,.1);border-color:rgba(64,224,208,.24)} .feat.teal .ic svg{color:var(--teal)}
+.feat h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:14.5px}
+
+/* ---------- Course ---------- */
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.module{
+  display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);
+}
+.module:last-child{border-bottom:none}
+.module .n{
+  flex-shrink:0;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+  background:var(--panel-2);border:1px solid var(--border-hi);
+  font-family:'Space Grotesk';font-weight:700;color:var(--bull);
+}
+.module h4{font-size:16.5px;font-weight:700;margin-bottom:3px}
+.module p{color:var(--muted);font-size:14px}
+.course-visual{
+  background:linear-gradient(160deg,var(--navy),#0a1220);
+  border:1px solid var(--border-hi);border-radius:20px;padding:30px;
+  position:sticky;top:90px;
+}
+.course-visual h3{font-size:22px;margin-bottom:18px}
+.checklist{list-style:none;display:grid;gap:12px}
+.checklist li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--text)}
+.checklist svg{width:20px;height:20px;color:var(--bull);flex-shrink:0;margin-top:1px}
+
+/* ---------- Pricing ---------- */
+.price-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:22px;align-items:stretch}
+.plan{
+  background:linear-gradient(180deg,var(--panel),var(--bg-2));
+  border:1px solid var(--border);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;
+}
+.plan.feature{
+  border-color:rgba(0,200,83,.45);
+  background:linear-gradient(180deg,#0f1c18,#0a0f1c);
+  box-shadow:0 20px 60px rgba(0,200,83,.14);position:relative;
+}
+.plan.feature::before{
+  content:"MOST POPULAR";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(100deg,#00C853,#40E0D0);color:#04120a;
+  font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 14px;border-radius:100px;
+}
+.plan .pname{font-family:'Space Grotesk';font-weight:700;font-size:20px;margin-bottom:6px}
+.plan .pdesc{color:var(--muted);font-size:13.5px;min-height:40px}
+.plan .price{font-family:'Space Grotesk';font-weight:800;font-size:42px;margin:14px 0 2px}
+.plan .price small{font-size:16px;color:var(--faint);font-weight:600}
+.plan .price .was{font-size:18px;color:var(--faint);text-decoration:line-through;font-weight:500;margin-right:8px}
+.plan .per{color:var(--faint);font-size:13px;margin-bottom:20px}
+.plan ul{list-style:none;display:grid;gap:11px;margin-bottom:26px;flex:1}
+.plan li{display:flex;gap:10px;font-size:14px;color:var(--text)}
+.plan li svg{width:18px;height:18px;color:var(--bull);flex-shrink:0;margin-top:2px}
+.plan li.off{color:var(--faint)} .plan li.off svg{color:var(--faint)}
+.plan .btn{width:100%}
+
+/* ---------- Steps (TradingView invite) ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative}
+.step .sn{font-family:'Space Grotesk';font-weight:800;font-size:40px;color:rgba(0,200,83,.2);line-height:1}
+.step h4{font-size:16px;margin:8px 0 6px}
+.step p{color:var(--muted);font-size:14px}
+
+/* ---------- Lead form ---------- */
+.lead{
+  background:linear-gradient(150deg,#0f1c18,#0a0f1c 60%);
+  border:1px solid rgba(0,200,83,.3);border-radius:24px;padding:48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+}
+.lead h2{font-size:32px;margin-bottom:14px}
+.lead p{color:var(--muted);font-size:16px}
+.lead-form{display:grid;gap:12px}
+.lead-form input,.lead-form select{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border-hi);
+  color:var(--text);padding:14px 16px;border-radius:11px;font-size:15px;font-family:inherit;
+}
+.lead-form input:focus,.lead-form select:focus{outline:none;border-color:var(--bull);box-shadow:0 0 0 3px rgba(0,200,83,.15)}
+.lead-form input::placeholder{color:var(--faint)}
+.form-note{font-size:12.5px;color:var(--faint);text-align:center;margin-top:4px}
+.form-ok{display:none;background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.4);color:var(--bull-soft);padding:14px;border-radius:11px;font-size:14px;text-align:center;font-weight:600}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center}
+.ccard .ci{width:52px;height:52px;border-radius:13px;margin:0 auto 14px;display:grid;place-items:center}
+.ccard.wa .ci{background:rgba(37,211,102,.12)} .ccard.tg .ci{background:rgba(34,158,217,.12)} .ccard.mail .ci{background:rgba(255,213,79,.12)}
+.ccard .ci svg{width:26px;height:26px}
+.ccard h4{font-size:17px;margin-bottom:6px}
+.ccard p{color:var(--muted);font-size:14px;margin-bottom:16px}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);font-size:16px;font-weight:600;
+  padding:20px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit}
+.faq-q .pm{font-size:22px;color:var(--bull);transition:.2s;flex-shrink:0}
+.faq-item.open .pm{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;color:var(--muted);font-size:14.5px}
+.faq-a div{padding:0 22px 20px}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--border);background:var(--bg-2);padding:52px 0 30px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.foot-grid p{color:var(--muted);font-size:14px;max-width:340px;margin-top:14px}
+.foot-col h5{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:14px}
+.foot-col a{display:block;color:var(--muted);font-size:14px;margin-bottom:9px;transition:.15s}
+.foot-col a:hover{color:var(--text)}
+.disclaimer{border-top:1px solid var(--border);padding-top:24px;color:var(--faint);font-size:12.5px;line-height:1.7}
+.disclaimer strong{color:var(--muted)}
+.foot-bottom{margin-top:20px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ---------- Chatbot ---------- */
+#chat-toggle{
+  position:fixed;bottom:24px;right:24px;z-index:90;
+  width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#00C853,#0F3460);box-shadow:0 10px 34px rgba(0,200,83,.4);
+  display:grid;place-items:center;transition:.2s;
+}
+#chat-toggle:hover{transform:scale(1.06)}
+#chat-toggle svg{width:28px;height:28px;color:#04120a}
+#chat-toggle .badge{position:absolute;top:-3px;right:-3px;background:var(--bear);color:#fff;
+  font-size:11px;font-weight:700;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg)}
+#chat-panel{
+  position:fixed;bottom:96px;right:24px;z-index:91;width:370px;max-width:calc(100vw - 32px);
+  height:520px;max-height:calc(100vh - 130px);
+  background:var(--panel);border:1px solid var(--border-hi);border-radius:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;
+}
+#chat-panel.open{display:flex;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.chat-head{background:linear-gradient(100deg,#0F3460,#0a1a30);padding:16px 18px;display:flex;align-items:center;gap:12px}
+.chat-head .av{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#00C853,#40E0D0);display:grid;place-items:center;font-weight:800;color:#04120a}
+.chat-head .info b{font-size:15px}
+.chat-head .info span{font-size:12px;color:var(--bull-soft);display:flex;align-items:center;gap:5px}
+.chat-head .info span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bull);box-shadow:0 0 8px var(--bull)}
+.chat-head button{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:22px;line-height:1}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:82%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.5}
+.msg.bot{background:var(--panel-2);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:linear-gradient(100deg,#00C853,#00a344);color:#04120a;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+.msg a{color:var(--teal);text-decoration:underline}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.quick button{background:rgba(0,200,83,.08);border:1px solid rgba(0,200,83,.25);color:var(--bull-soft);
+  font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:100px;cursor:pointer;transition:.15s;font-family:inherit}
+.quick button:hover{background:rgba(0,200,83,.16)}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.chat-input input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border-hi);color:var(--text);
+  padding:11px 14px;border-radius:10px;font-size:14px;font-family:inherit}
+.chat-input input:focus{outline:none;border-color:var(--bull)}
+.chat-input button{background:var(--bull);border:none;border-radius:10px;padding:0 14px;cursor:pointer;display:grid;place-items:center}
+.chat-input button svg{width:18px;height:18px;color:#04120a}
+
+/* ---------- Reveal anim ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .nav-links.mobile-open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;
+    background:var(--bg-2);border-bottom:1px solid var(--border);padding:18px 24px;gap:16px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .trust-inner{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .course-grid{grid-template-columns:1fr;gap:30px}
+  .course-visual{position:static}
+  .price-grid{grid-template-columns:1fr}
+  .plan.feature{order:-1}
+  .steps{grid-template-columns:1fr 1fr}
+  .lead{grid-template-columns:1fr;padding:32px}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:560px){
+  .feat-grid,.steps{grid-template-columns:1fr}
+  .trust-inner{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:34px}
+  .lead{padding:26px}
+  .sec{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+      </span>
+      Viprasol
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#indicator">Indicator</a>
+      <a href="#course">Course</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#trial" class="btn btn-ghost btn-sm">Free Trial</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">Get the Bundle</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">◎ Smart Money Concepts · Pine Script v6</span>
+      <h1>Trade like the <span class="grad-bull">smart money</span> — not against it.</h1>
+      <p class="lead">The <strong>Viprasol Sniper SMC Confluence</strong> indicator finds high-probability entries with a 10-factor confluence engine, auto-marks your stop &amp; targets at a minimum 1:2 R:R, and filters out choppy, sideways markets. Paired with a course that teaches you exactly how to use it.</p>
+      <div class="hero-cta">
+        <a href="#pricing" class="btn btn-primary btn-lg">Get Course + Indicator →</a>
+        <a href="#trial" class="btn btn-ghost btn-lg">Start Free Trial</a>
+      </div>
+      <div class="hero-badges">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Works on any TradingView chart</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Crypto · Forex · Stocks · Indices</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> No repaint on closed bars</span>
+      </div>
+    </div>
+
+    <!-- Mock chart -->
+    <div class="chart-card reveal">
+      <div class="float-chip long">▲ LONG signal · Score 8/10</div>
+      <div class="float-chip tp">✓ TP1 hit · +2.1R</div>
+      <div class="chart-top">
+        <div class="chart-pair"><span class="dot"></span> BTC / USDT · 15m</div>
+        <div class="chart-tag">TREND RIDER</div>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 460 240" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="zoneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#00C853" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#00C853" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- demand zone -->
+        <rect x="0" y="150" width="460" height="34" fill="url(#zoneGrad)"/>
+        <line x1="0" y1="150" x2="460" y2="150" stroke="#00C853" stroke-opacity=".4" stroke-dasharray="4 4"/>
+        <!-- TP / SL lines -->
+        <line x1="150" y1="60"  x2="460" y2="60"  stroke="#00E676" stroke-opacity=".5" stroke-dasharray="5 4"/>
+        <line x1="150" y1="96"  x2="460" y2="96"  stroke="#40E0D0" stroke-opacity=".5" stroke-dasharray="5 4"/>
+        <line x1="150" y1="178" x2="460" y2="178" stroke="#FF1744" stroke-opacity=".55" stroke-dasharray="5 4"/>
+        <text x="454" y="56" fill="#00E676" font-size="9" text-anchor="end" font-family="monospace">TP2</text>
+        <text x="454" y="92" fill="#40E0D0" font-size="9" text-anchor="end" font-family="monospace">TP1</text>
+        <text x="454" y="174" fill="#FF1744" font-size="9" text-anchor="end" font-family="monospace">SL</text>
+        <!-- candles -->
+        <g stroke-width="6">
+          <g stroke="#EF5350"><line x1="20" y1="120" x2="20" y2="150"/></g>
+          <g stroke="#EF5350"><line x1="40" y1="128" x2="40" y2="162"/></g>
+          <g stroke="#66BB6A"><line x1="60" y1="140" x2="60" y2="158"/></g>
+          <g stroke="#EF5350"><line x1="80" y1="146" x2="80" y2="170"/></g>
+          <g stroke="#66BB6A"><line x1="100" y1="150" x2="100" y2="166"/></g>
+          <g stroke="#EF5350"><line x1="120" y1="152" x2="120" y2="172"/></g>
+          <!-- entry candle highlighted -->
+          <rect x="134" y="120" width="16" height="44" fill="#FFD600" fill-opacity=".12" stroke="none"/>
+          <g stroke="#FFD600" stroke-width="8"><line x1="142" y1="126" x2="142" y2="158"/></g>
+          <g stroke="#00C853"><line x1="162" y1="110" x2="162" y2="140"/></g>
+          <g stroke="#00C853"><line x1="182" y1="96" x2="182" y2="126"/></g>
+          <g stroke="#00C853"><line x1="202" y1="88" x2="202" y2="112"/></g>
+          <g stroke="#66BB6A"><line x1="222" y1="94" x2="222" y2="112"/></g>
+          <g stroke="#00C853"><line x1="242" y1="80" x2="242" y2="102"/></g>
+          <g stroke="#00C853"><line x1="262" y1="70" x2="262" y2="94"/></g>
+          <g stroke="#66BB6A"><line x1="282" y1="76" x2="282" y2="94"/></g>
+          <g stroke="#00C853"><line x1="302" y1="64" x2="302" y2="88"/></g>
+          <g stroke="#00C853"><line x1="322" y1="58" x2="322" y2="82"/></g>
+          <g stroke="#EF5350"><line x1="342" y1="60" x2="342" y2="78"/></g>
+          <g stroke="#00C853"><line x1="362" y1="56" x2="362" y2="72"/></g>
+        </g>
+        <!-- entry marker -->
+        <path d="M142 176 l-6 10 h12 z" fill="#2196F3"/>
+        <text x="142" y="200" fill="#2196F3" font-size="9" text-anchor="middle" font-family="monospace">ENTRY</text>
+      </svg>
+      <div class="mini-dash">
+        <div class="mini-cell"><div class="k">Bias</div><div class="v green">BULL 8/10</div></div>
+        <div class="mini-cell"><div class="k">Regime</div><div class="v gold">Trending</div></div>
+        <div class="mini-cell"><div class="k">R:R</div><div class="v">1 : 2.4</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST ===================== -->
+<section class="trust">
+  <div class="wrap trust-inner">
+    <div class="stat reveal"><div class="num g">10</div><div class="lbl">Confluence factors scored</div></div>
+    <div class="stat reveal"><div class="num">1:2+</div><div class="lbl">Minimum reward:risk on TP1</div></div>
+    <div class="stat reveal"><div class="num g">5</div><div class="lbl">Signal engines built in</div></div>
+    <div class="stat reveal"><div class="num">24/7</div><div class="lbl">Support &amp; community access</div></div>
+  </div>
+</section>
+
+<!-- ===================== INDICATOR ===================== -->
+<section class="sec" id="indicator">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">The Indicator</span>
+      <h2>Everything you need for a clean entry — on one chart</h2>
+      <p>The Sniper SMC Confluence indicator combines institutional structure, order blocks, and momentum into a single, no-noise signal. Here's what's under the hood.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+        <h3>Trend Rider entries</h3>
+        <p>The recommended engine enters pullbacks to the fast EMA in the direction of the trend — so you catch the move and ride it, instead of chasing tops and bottoms.</p>
+      </div>
+      <div class="feat blue reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="7" height="9" rx="1"/><rect x="14" y="4" width="7" height="13" rx="1"/></svg></div>
+        <h3>SMC order-block zones</h3>
+        <p>Auto-detects the demand &amp; supply blocks that broke structure (BOS/CHoCH), and cleans them off the chart once they're mitigated. HH/HL/LH/LL structure labels included.</p>
+      </div>
+      <div class="feat gold reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>10-factor confluence filter</h3>
+        <p>Every signal is scored across VWAP, RSI, MACD, EMA trend, ADX, volume, HTF RSI, structure, fib/zone location &amp; trigger candle. Set your minimum score and only take A+ setups.</p>
+      </div>
+      <div class="feat red reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>Sideways-market filter</h3>
+        <p>Uses ADX, the Choppiness Index &amp; EMA separation to detect ranging conditions and <strong>block signals</strong> in chop — the #1 killer of most strategies.</p>
+      </div>
+      <div class="feat teal reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Directional bias guard</h3>
+        <p>Won't let you fight the trend. Confluence side, VWAP position, and a higher-timeframe EMA all have to agree before a counter-trend entry is allowed.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Auto risk management</h3>
+        <p>Stops via ATR, structure, zone edge or fib — with a floor so you're never stopped instantly. A 1R–5R take-profit ladder with a guaranteed minimum 1:2 on TP1.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COURSE ===================== -->
+<section class="sec" id="course" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow gold">The Course</span>
+      <h2>The indicator does the scanning. The course makes <span class="grad-gold">you</span> the trader.</h2>
+      <p>A tool is only as good as the hand that uses it. This step-by-step course teaches you the exact framework the Sniper SMC indicator is built on — so you understand every signal, not just follow it.</p>
+    </div>
+    <div class="course-grid">
+      <div class="reveal">
+        <div class="module"><div class="n">1</div><div><h4>Smart Money Concepts foundations</h4><p>Market structure, BOS &amp; CHoCH, liquidity, and how institutions actually move price.</p></div></div>
+        <div class="module"><div class="n">2</div><div><h4>Reading order blocks &amp; fib zones</h4><p>Spot demand/supply zones and the golden &amp; premium fib pockets where price reacts.</p></div></div>
+        <div class="module"><div class="n">3</div><div><h4>Building confluence</h4><p>Stack VWAP, RSI, MACD, ADX and volume so you only pull the trigger on high-probability setups.</p></div></div>
+        <div class="module"><div class="n">4</div><div><h4>Trend Rider entry playbook</h4><p>The pullback-to-EMA method — how to enter, where to place your stop, and how to scale out.</p></div></div>
+        <div class="module"><div class="n">5</div><div><h4>Risk, R-multiples &amp; psychology</h4><p>Position sizing, the 1:2 minimum rule, managing losers, and the mindset that keeps you in the game.</p></div></div>
+        <div class="module"><div class="n">6</div><div><h4>Live chart walkthroughs</h4><p>Real trades, start to finish, on crypto, forex and indices using the indicator settings that matter.</p></div></div>
+      </div>
+      <div class="course-visual reveal">
+        <h3>What you get</h3>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Lifetime access to all video lessons</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> The Sniper SMC Confluence indicator (with the bundle)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Recommended settings &amp; templates by market</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Private community + weekly Q&amp;A</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Trade journal &amp; risk calculator template</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free future updates to the indicator</li>
+        </ul>
+        <a href="#pricing" class="btn btn-gold btn-lg" style="width:100%;margin-top:24px">See bundle pricing →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Choose your edge</h2>
+      <p>Start free, or go all-in with the bundle that thousands of traders would pay full price for — locked in at launch pricing.</p>
+    </div>
+    <div class="price-grid">
+      <!-- Trial -->
+      <div class="plan reveal" id="trial">
+        <div class="pname">Free Trial</div>
+        <div class="pdesc">Test-drive the indicator and get a free intro lesson. No card required.</div>
+        <div class="price">Free</div>
+        <div class="per">7-day indicator access</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 7-day Sniper SMC indicator trial</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free "SMC in 30 minutes" lesson</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Community read access</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg> Full course &amp; lifetime access</li>
+        </ul>
+        <a href="#trial-form" class="btn btn-ghost">Start free trial</a>
+      </div>
+      <!-- Bundle (feature) -->
+      <div class="plan feature reveal">
+        <div class="pname">Course + Indicator Bundle</div>
+        <div class="pdesc">The complete system — learn the strategy and run the tool that executes it.</div>
+        <div class="price"><span class="was" data-price="was">$199</span>$149<small>/one-time</small></div>
+        <div class="per">Lifetime access · launch price</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <strong>Full trading course</strong> (all 6 modules)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <strong>Lifetime</strong> Sniper SMC indicator license</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Settings, templates &amp; risk calculator</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Private community + weekly Q&amp;A</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> All future indicator updates free</li>
+        </ul>
+        <a href="#" class="btn btn-primary" data-buy="bundle">Get the Bundle →</a>
+      </div>
+      <!-- Indicator only -->
+      <div class="plan reveal">
+        <div class="pname">Indicator Only</div>
+        <div class="pdesc">Already know SMC? Just want the tool on your charts? Start here.</div>
+        <div class="price">$69<small>/one-time</small></div>
+        <div class="per">Lifetime indicator license</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Lifetime Sniper SMC indicator license</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Recommended settings guide</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> All future indicator updates free</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg> Full course &amp; community</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" data-buy="indicator">Get the indicator</a>
+      </div>
+    </div>
+    <p class="form-note" style="margin-top:22px">🔒 Secure checkout · 7-day money-back guarantee on paid plans · One-time payment · lifetime access.</p>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="sec" id="how" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">How you get access</span>
+      <h2>On your charts in minutes</h2>
+      <p>The indicator is delivered as a TradingView invite-only script. Here's the flow.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="sn">01</div><h4>Choose a plan</h4><p>Pick the bundle, indicator, or free trial and complete checkout.</p></div>
+      <div class="step reveal"><div class="sn">02</div><h4>Send your username</h4><p>Give us your exact TradingView username via the form or WhatsApp.</p></div>
+      <div class="step reveal"><div class="sn">03</div><h4>Get invited</h4><p>We grant access — the script appears under Invite-only scripts in TradingView.</p></div>
+      <div class="step reveal"><div class="sn">04</div><h4>Add &amp; trade</h4><p>Add it to any chart, load the recommended template, and start spotting setups.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LEAD FORM ===================== -->
+<section class="sec" id="trial-form">
+  <div class="wrap">
+    <div class="lead reveal">
+      <div>
+        <span class="eyebrow">Free Trial</span>
+        <h2>Get your free 7-day access</h2>
+        <p>Drop your details and your TradingView username. We'll send the free intro lesson instantly and set up your trial invite. No card, no catch.</p>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <input type="text" name="name" placeholder="Your name" required />
+        <input type="email" name="email" placeholder="Email address" required />
+        <input type="text" name="tvuser" placeholder="TradingView username (for the invite)" />
+        <select name="interest">
+          <option value="">I'm most interested in…</option>
+          <option>The full bundle (course + indicator)</option>
+          <option>The indicator only</option>
+          <option>The course only</option>
+          <option>Just exploring</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-lg">Send me the free trial →</button>
+        <div class="form-ok" id="formOk">✓ Thanks! Check your inbox — we'll be in touch shortly.</div>
+        <p class="form-note">By submitting you agree to receive emails from Viprasol. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="sec" id="contact" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Talk to a human</span>
+      <h2>Questions before you buy?</h2>
+      <p>Reach out directly — or use the chat bubble in the corner for instant answers.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="ccard wa reveal">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4.1.3.1.9-.1 1.6Z"/></svg></div>
+        <h4>WhatsApp</h4>
+        <p>Fastest way to reach us. Ask anything about the course, indicator or setup.</p>
+        <a href="#" class="btn btn-wa" data-contact="whatsapp">Chat on WhatsApp</a>
+      </div>
+      <div class="ccard tg reveal">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="#229ED9"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 6.9-1.6 7.5c-.1.5-.4.7-.9.4l-2.4-1.8-1.2 1.1c-.1.1-.2.2-.5.2l.2-2.5 4.5-4.1c.2-.2 0-.3-.3-.1L8.7 13 6.3 12.3c-.5-.2-.5-.5.1-.8l8.9-3.4c.4-.2.8.1.6.8Z"/></svg></div>
+        <h4>Telegram</h4>
+        <p>Join the free channel for market updates, or DM us your questions.</p>
+        <a href="#" class="btn btn-tg" data-contact="telegram">Open Telegram</a>
+      </div>
+      <div class="ccard mail reveal">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h4>Email</h4>
+        <p>Prefer email? We usually reply within a few hours on business days.</p>
+        <a href="#" class="btn btn-gold" data-contact="email">Email us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Straight answers</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q">Do I need any experience to start? <span class="pm">+</span></button><div class="faq-a"><div>No. The course starts from Smart Money Concepts fundamentals and builds up to live trades. If you can read a candlestick chart, you can follow along. Complete beginners are welcome.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Which markets and timeframes does it work on? <span class="pm">+</span></button><div class="faq-a"><div>Any market on TradingView — crypto, forex, stocks, indices, commodities — and any timeframe. The Trend Rider engine and confluence filter adapt to the chart you're on. Many traders use the 5m–1h range for intraday and 4h–1D for swings.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Does the indicator repaint? <span class="pm">+</span></button><div class="faq-a"><div>Signals are confirmed on bar close by default (Bar-Close Confirmation is on), so a printed signal on a closed candle does not disappear. This keeps the signals honest for backtesting and live trading.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">How do I actually get the indicator after buying? <span class="pm">+</span></button><div class="faq-a"><div>It's an invite-only TradingView script. After checkout you send us your TradingView username (via the form or WhatsApp) and we grant access. It then shows up under "Invite-only scripts" in your TradingView account — add it to any chart.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Is this financial advice / guaranteed profit? <span class="pm">+</span></button><div class="faq-a"><div>No. This is an educational tool and course. No indicator or strategy guarantees profit, and trading involves substantial risk. You are responsible for your own decisions and risk management. See the full disclaimer below.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What's your refund policy? <span class="pm">+</span></button><div class="faq-a"><div>Paid plans come with a 7-day money-back guarantee. If it's not for you, message us within 7 days for a full refund — no hard feelings.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span>
+          Viprasol
+        </a>
+        <p>Precision entries with Smart Money Concepts. The Sniper SMC Confluence indicator + trading course, built for traders who want a repeatable edge.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#indicator">Indicator</a>
+        <a href="#course">Course</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h5>Connect</h5>
+        <a href="#" data-contact="whatsapp">WhatsApp</a>
+        <a href="#" data-contact="telegram">Telegram</a>
+        <a href="#" data-contact="email">Email</a>
+        <a href="#trial-form">Free trial</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Risk disclaimer:</strong> Trading foreign exchange, cryptocurrencies, stocks, and other financial instruments carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. The Viprasol Sniper SMC Confluence indicator and course are provided for educational and informational purposes only and do not constitute financial, investment, or trading advice. Nothing here is a guarantee of profit. You should only trade with capital you can afford to lose, and you are solely responsible for your own trading decisions and risk management. Viprasol is not a registered financial advisor or broker.
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Viprasol. All rights reserved.</span>
+      <span>Made for traders · Powered by TradingView Pine Script v6</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== CHATBOT ===================== -->
+<button id="chat-toggle" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span class="badge">1</span>
+</button>
+
+<div id="chat-panel">
+  <div class="chat-head">
+    <div class="av">V</div>
+    <div class="info"><b>Viprasol Assistant</b><span>Online now</span></div>
+    <button id="chat-close" aria-label="Close">×</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick" id="chatQuick"></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Ask about the indicator, course, price…" />
+    <button id="chatSend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   ⚙️  CONFIG — EDIT THESE WITH YOUR REAL DETAILS
+   ========================================================================= */
+const CONFIG = {
+  whatsapp:  "918954895501",                         // your number, country code, no + or spaces
+  telegram:  "adityaraaa",                           // your telegram username (no @)
+  email:     "aditya@h3-staffing.com",               // your contact email
+  buyBundle: "",                                     // no payment link yet → Buy buttons open WhatsApp. Paste Gumroad/Razorpay/Stripe URL here later.
+  buyIndicator: "",                                  // same — leave "" to route to WhatsApp
+  tradingview: "Aditya Sniper Tool",                 // your TradingView username / brand
+  leadEndpoint: ""                                   // (optional) Formspree/API URL to receive trial signups; leave "" to route to WhatsApp
+};
+
+/* ---- Wire up contact + buy links ---- */
+function waLink(text){return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;}
+document.querySelectorAll('[data-contact="whatsapp"]').forEach(a=>a.href=waLink("Hi Viprasol! I have a question about the course/indicator."));
+document.querySelectorAll('[data-contact="telegram"]').forEach(a=>a.href=`https://t.me/${CONFIG.telegram}`);
+document.querySelectorAll('[data-contact="email"]').forEach(a=>a.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Question about Viprasol")}`);
+document.querySelectorAll('[data-buy="bundle"]').forEach(a=>{a.href=CONFIG.buyBundle||waLink("Hi Viprasol! I want to buy the Course + Indicator Bundle. How do I pay?");if(!CONFIG.buyBundle)a.target="_blank";});
+document.querySelectorAll('[data-buy="indicator"]').forEach(a=>{a.href=CONFIG.buyIndicator||waLink("Hi Viprasol! I want to buy the Sniper SMC indicator. How do I pay?");if(!CONFIG.buyIndicator)a.target="_blank";});
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---- Mobile nav ---- */
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('mobile-open');
+});
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('mobile-open')));
+
+/* ---- Reveal on scroll ---- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.transitionDelay=(i%3)*60+'ms'; io.observe(el); });
+
+/* ---- FAQ accordion ---- */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement, a=item.querySelector('.faq-a'), open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(it=>{it.classList.remove('open');it.querySelector('.faq-a').style.maxHeight=null;});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+
+/* ---- Lead form ---- */
+document.getElementById('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(this));
+  if(CONFIG.leadEndpoint){
+    fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(()=>{}).catch(()=>{});
+    document.getElementById('formOk').style.display='block';
+    this.querySelector('button').textContent='Sent ✓';
+  } else {
+    // No endpoint set → route the lead to WhatsApp so nothing is lost
+    const msg=`New free-trial request:%0AName: ${data.name}%0AEmail: ${data.email}%0ATradingView: ${data.tvuser||'-'}%0AInterested in: ${data.interest||'-'}`;
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`,'_blank');
+    document.getElementById('formOk').style.display='block';
+  }
+});
+
+/* =========================================================================
+   CHATBOT — rule-based, no backend needed. Falls back to WhatsApp for
+   anything it can't answer.
+   ========================================================================= */
+const chatBody=document.getElementById('chatBody');
+const chatQuick=document.getElementById('chatQuick');
+const KB=[
+  {k:['price','cost','how much','pricing','fee','$','rupee','₹'],a:`Here's the pricing:<br>• <b>Free Trial</b> — 7 days, free<br>• <b>Indicator only</b> — one-time<br>• <b>Course + Indicator Bundle</b> — best value 🔥<br><br>See the full breakdown in the <a href="#pricing">Pricing section</a>. Want me to open WhatsApp so you can grab the bundle?`},
+  {k:['trial','free','demo','test'],a:`Yes! There's a free 7-day trial of the indicator plus a free intro lesson — no card needed. Just fill the quick <a href="#trial-form">free-trial form</a> with your TradingView username.`},
+  {k:['indicator','sniper','smc','confluence','signal'],a:`The <b>Sniper SMC Confluence</b> indicator gives you Trend Rider entries, auto SMC order-block zones, a 10-factor confluence score, a sideways-market filter, and auto SL/TP at a minimum 1:2 R:R. More in the <a href="#indicator">Indicator section</a>.`},
+  {k:['course','learn','teach','lesson','module','beginner'],a:`The course takes you from SMC basics to live trades — 6 modules, lifetime access, community + weekly Q&A. Beginners welcome! Details in the <a href="#course">Course section</a>.`},
+  {k:['tradingview','access','install','how do i get','invite','username'],a:`It's an invite-only TradingView script. After you sign up, send us your <b>TradingView username</b> and we grant access — it appears under "Invite-only scripts". Full steps in <a href="#how">How it works</a>.`},
+  {k:['repaint','reliable','accurate','win rate','backtest'],a:`Signals confirm on bar close, so they don't repaint on closed candles. No tool wins 100% — the edge comes from taking only high-confluence setups with proper risk management, which the course teaches.`},
+  {k:['refund','money back','guarantee'],a:`Paid plans have a 7-day money-back guarantee. Not for you? Message us within 7 days for a full refund.`},
+  {k:['market','forex','crypto','stock','timeframe','which pair'],a:`Works on any market TradingView supports — crypto, forex, stocks, indices — on any timeframe. Many use 5m–1h intraday and 4h–1D for swings.`},
+  {k:['buy','purchase','bundle','get started','sign up','enroll'],a:`Awesome! 🎯 The <b>Course + Indicator Bundle</b> is the best value. You can grab it from the <a href="#pricing">Pricing section</a>, or I can connect you to a human on WhatsApp to get set up.`},
+  {k:['contact','human','talk','whatsapp','telegram','email','support'],a:`You can reach us on WhatsApp, Telegram or email — all in the <a href="#contact">Contact section</a>. Want me to open WhatsApp now?`},
+  {k:['hi','hello','hey','yo','hii'],a:`Hey! 👋 I'm the Viprasol assistant. Ask me about the <b>indicator</b>, the <b>course</b>, <b>pricing</b>, or how to <b>get access</b>. What can I help with?`}
+];
+const QUICK=['💰 Pricing','🎁 Free trial','📊 The indicator','📚 The course','💬 Talk to a human'];
+
+function addMsg(text,who){
+  const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;
+  chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;
+}
+function botReply(text){setTimeout(()=>addMsg(text,'bot'),350);}
+function answer(q){
+  const s=q.toLowerCase();
+  for(const item of KB){ if(item.k.some(w=>s.includes(w))) return item.a; }
+  return `Great question — let me connect you with the team for that. Tap <a href="${waLink('Hi Viprasol! '+q)}" target="_blank">here to chat on WhatsApp</a>, or ask me about pricing, the indicator, the course, or the free trial.`;
+}
+function handle(q){ addMsg(q,'user'); botReply(answer(q)); }
+
+QUICK.forEach(label=>{
+  const b=document.createElement('button');b.textContent=label;
+  b.addEventListener('click',()=>handle(label));
+  chatQuick.appendChild(b);
+});
+document.getElementById('chatSend').addEventListener('click',send);
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+function send(){const i=document.getElementById('chatInput');const v=i.value.trim();if(!v)return;handle(v);i.value='';}
+
+const panel=document.getElementById('chat-panel');
+let greeted=false;
+function openChat(){
+  panel.classList.add('open');
+  document.querySelector('#chat-toggle .badge').style.display='none';
+  if(!greeted){greeted=true;botReply(`Hey! 👋 Welcome to <b>Viprasol</b>. I can help with pricing, the Sniper SMC indicator, the course, or getting your free trial. What are you after?`);}
+}
+document.getElementById('chat-toggle').addEventListener('click',()=>{panel.classList.contains('open')?panel.classList.remove('open'):openChat();});
+document.getElementById('chat-close').addEventListener('click',()=>panel.classList.remove('open'));
+</script>
+</body>
+</html>
